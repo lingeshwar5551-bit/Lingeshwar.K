@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGARAM School</title>
+  <link rel="stylesheet" href="SIGARAM.CSS">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f9f9f9;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .navbar, .content-section, .content-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(29, 53, 87, 0.85);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 55px;
+      border-radius: 6px;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      font-size: 12px;
+      display: block;
+      color: #ffdd57;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: white;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffdd57;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: #ffffff;
+      color: #333;
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      min-width: 180px;
+      padding: 10px 0;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .dropdown li {
+      padding: 8px 20px;
+    }
+
+    .dropdown li a {
+      color: #333;
+      font-size: 14px;
+    }
+
+    .dropdown li a:hover {
+      color: #1d3557;
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .overlay-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: white;
+      padding: 150px 20px 50px;
+    }
+
+    .school-logo {
+      width: 120px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .content-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 50px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+      max-width: 800px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .content-card h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #1d3557;
+      transition: color 0.4s ease;
+    }
+
+    .content-card p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+      transition: color 0.4s ease;
+    }
+
+    .content-card:hover {
+      background: #FFD700;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.25);
+      transform: scale(1.03);
+    }
+
+    .content-card:hover h2,
+    .content-card:hover p {
+      color: #000; 
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 6%;
+        width: 230px;
+        background: #1d3557;
+        border-radius: 10px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        padding: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        margin: 12px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-section {
+      padding: 80px 15%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f9f9f9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="sigaram.page.mp4" type="video/mp4">
+  </video>
+
+  
+  <header class="navbar">
+    <div class="logo">
+      <img src="sigaram.logo.jpg" alt="School Logo">
+      <div>
+        <h1>SIGARAM</h1>
+        <span>Matriculation Hr. Sec. School</span>
+      </div>
+    </div>
+
+    <div class="menu-toggle">☰</div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="#vision">Our Vision</a></li>
+          <li><a href="#principal">Principal’s Message</a></li>
+          <li><a href="#history">History</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Curriculum</a></li>
+      <li>
+        <a href="#">Academics ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Primary</a></li>
+          <li><a href="#">Secondary</a></li>
+          <li><a href="#">Senior Secondary</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Facilities</a></li>
+      <li>
+        <a href="#">Gallery ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Photos</a></li>
+          <li><a href="#">Videos</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </header>
+
+  
+  <div class="overlay-content">
+    <img src="sigaram.logo.jpg" alt="School Logo" class="school-logo">
+    <h1>Welcome to SIGARAM School</h1>
+    <p>Matriculation Hr. Sec. School</p>
+  </div>
+
+  
+  <section id="vision" class="content-section">
+    <div class="content-card">
+      <h2>Our Vision</h2>
+      <p>To become an educational institution based on character, noble morals, and advanced in technology.</p>
+    </div>
+  </section>
+
+  <section id="principal" class="content-section">
+    <div class="content-card">
+      <h2>Principal’s Message</h2>
+      <p>Welcome to SIGARAM School. Our mission is to provide quality education, foster creativity, and develop students’ character.</p>
+    </div>
+  </section>
+
+  <section id="history" class="content-section">
+    <div class="content-card">
+      <h2>Our History</h2>
+      <p>SIGARAM School has a proud tradition of more than 10 years, nurturing future leaders through academic excellence and strong moral values.</p>
+    </div>
+  </section>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    toggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
